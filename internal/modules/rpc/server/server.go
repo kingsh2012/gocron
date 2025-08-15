@@ -52,8 +52,8 @@ func (s Server) Run(ctx context.Context, req *pb.TaskRequest) (*pb.TaskResponse,
 	return resp, nil
 }
 
-func Start(addr string, enableTLS bool, certificate auth.Certificate) {
-	l, err := net.Listen("tcp", addr)
+func Start(listenAddr string, enableTLS bool, certificate auth.Certificate) {
+	l, err := net.Listen("tcp", listenAddr)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -71,7 +71,7 @@ func Start(addr string, enableTLS bool, certificate auth.Certificate) {
 	}
 	server := grpc.NewServer(opts...)
 	pb.RegisterTaskServer(server, Server{})
-	log.Infof("server listen on %s", addr)
+	log.Infof("grpc listen on %s", listenAddr)
 
 	go func() {
 		err = server.Serve(l)
@@ -94,5 +94,4 @@ func Start(addr string, enableTLS bool, certificate auth.Certificate) {
 			return
 		}
 	}
-
 }

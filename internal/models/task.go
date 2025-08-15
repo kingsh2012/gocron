@@ -13,6 +13,7 @@ type TaskProtocol int8
 const (
 	TaskHTTP TaskProtocol = iota + 1 // HTTP协议
 	TaskRPC                          // RPC方式执行命令
+	TaskRegisterService
 )
 
 type TaskLevel int8

@@ -128,6 +128,8 @@ func Register(m *macaron.Macaron) {
 		m.Post("/tasklog/remove/:id", tasklog.Remove)
 		m.Post("/task/enable/:id", task.Enable)
 		m.Post("/task/disable/:id", task.Disable)
+		m.Post("/host/store", binding.Bind(host.HostForm{}), host.Store)
+		m.Post("/task/store", binding.Bind(task.TaskForm{}), task.Store)
 	}, apiAuth)
 
 	// 404错误
@@ -301,7 +303,7 @@ func apiAuth(ctx *macaron.Context) {
 		ctx.Write([]byte(msg))
 		return
 	}
-	raw := apiKey + strconv.FormatInt(time, 10) + strings.TrimSpace(ctx.Req.URL.Path) + apiSecret
+	raw := apiKey + strconv.FormatInt(time, 10) + strings.TrimSpace("/api"+ctx.Req.URL.Path) + apiSecret
 	realSign := utils.Md5(raw)
 	if sign != realSign {
 		msg := json.CommonFailure("签名验证失败")
